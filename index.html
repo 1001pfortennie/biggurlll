@@ -106,12 +106,14 @@
       border-radius: 8px;
       border: 1px solid var(--border);
       gap: 4px;
+      position: relative;
+      z-index: 35;
     }
 
     .nav-tab {
       background: transparent;
       border: none;
-      padding: 7px 14px;
+      padding: 8px 14px;
       border-radius: 6px;
       font-family: inherit;
       font-size: 0.85rem;
@@ -119,6 +121,7 @@
       color: var(--muted);
       cursor: pointer;
       transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .nav-tab:hover {
@@ -261,6 +264,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .date-nav input[type="date"] {
@@ -755,9 +759,9 @@
       </div>
 
       <nav class="nav-tabs" role="tablist">
-        <button class="nav-tab active" data-view="daily">Daily Journal</button>
-        <button class="nav-tab" data-view="planner">ตารางอาหาร &amp; ออกกำลังกาย</button>
-        <button class="nav-tab" data-view="yearly">Yearly Overview</button>
+        <button type="button" class="nav-tab active" data-view="daily">Daily Journal</button>
+        <button type="button" class="nav-tab" data-view="planner">ตารางอาหาร &amp; ออกกำลังกาย</button>
+        <button type="button" class="nav-tab" data-view="yearly">Yearly Overview</button>
       </nav>
 
       <div class="save-pill" id="saveStatus">Auto-saved</div>
@@ -774,13 +778,13 @@
     <section id="view-daily" class="view-section active">
       <div class="date-toolbar">
         <div class="date-nav">
-          <button class="btn btn-ghost btn-sm" id="prevDayBtn">&larr; ก่อนหน้า</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="prevDayBtn">&larr; ก่อนหน้า</button>
           <input type="date" id="journalDate" />
-          <button class="btn btn-ghost btn-sm" id="nextDayBtn">ถัดไป &rarr;</button>
-          <button class="btn btn-ghost btn-sm" id="todayBtn">วันนี้</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="nextDayBtn">ถัดไป &rarr;</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="todayBtn">วันนี้</button>
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn btn-pool btn-sm" id="importFromPlanBtn">ดึงเมนู/ตารางฝึกของวันนี้จาก Planner</button>
+          <button type="button" class="btn btn-pool btn-sm" id="importFromPlanBtn">ดึงเมนู/ตารางฝึกของวันนี้จาก Planner</button>
         </div>
       </div>
 
@@ -864,7 +868,7 @@
               <label for="mealProtein">โปรตีน (g)</label>
               <input type="number" id="mealProtein" placeholder="ไม่บังคับ" min="0" />
             </div>
-            <button class="btn btn-tomato" id="addMealBtn">เพิ่ม</button>
+            <button type="button" class="btn btn-tomato" id="addMealBtn">เพิ่ม</button>
           </div>
 
           <ul class="log-list" id="mealList"></ul>
@@ -893,7 +897,7 @@
               <label for="workoutMinutes">เวลา (นาที)</label>
               <input type="number" id="workoutMinutes" placeholder="นาที" min="0" />
             </div>
-            <button class="btn btn-pool" id="addWorkoutBtn">เพิ่ม</button>
+            <button type="button" class="btn btn-pool" id="addWorkoutBtn">เพิ่ม</button>
           </div>
 
           <ul class="log-list" id="workoutList"></ul>
@@ -915,9 +919,9 @@
               <div style="font-size: 0.76rem; color: var(--muted);">กด + เมื่อดื่มครบ 1 แก้ว</div>
             </div>
             <div class="water-btns">
-              <button id="waterMinus" aria-label="ลดจำนวนน้ำ">-</button>
+              <button type="button" id="waterMinus" aria-label="ลดจำนวนน้ำ">-</button>
               <strong id="waterInline" style="min-width: 24px; text-align: center;">0</strong>
-              <button id="waterPlus" aria-label="เพิ่มจำนวนน้ำ">+</button>
+              <button type="button" id="waterPlus" aria-label="เพิ่มจำนวนน้ำ">+</button>
             </div>
           </div>
         </div>
@@ -960,7 +964,7 @@
           <h2><span class="dot dot-lemon"></span> ตารางวางแผนอาหาร 7 วัน (แก้ไขได้ตามปริมาณที่ผู้เชี่ยวชาญแนะนำ)</h2>
           <div style="display: flex; gap: 8px; align-items: center;">
             <span class="tag tag-lemon">วัตถุดิบที่มี • งดอะโวคาโด/กล้วย/นมวัว</span>
-            <button class="btn btn-ghost btn-sm" id="resetMealPlanBtn">รีเซ็ตตัวอย่าง</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetMealPlanBtn">รีเซ็ตตัวอย่าง</button>
           </div>
         </div>
         <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
@@ -987,7 +991,7 @@
           <h2><span class="dot dot-pool"></span> ตารางวางแผนออกกำลังกาย 7 วัน (เน้นบอดี้เวท + คาร์ดิโอถนอมข้อต่อ)</h2>
           <div style="display: flex; gap: 8px; align-items: center;">
             <span class="tag tag-pool">Low-Impact Focus</span>
-            <button class="btn btn-ghost btn-sm" id="resetWorkoutPlanBtn">รีเซ็ตตัวอย่าง</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetWorkoutPlanBtn">รีเซ็ตตัวอย่าง</button>
           </div>
         </div>
         <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
@@ -1057,9 +1061,9 @@
               <span><i class="legend-box" style="background: var(--tomato);"></i>มีออกกำลังกาย</span>
               <span><i class="legend-box" style="background: #fff; border: 2px solid var(--lemon-dark);"></i>วันนี้</span>
             </div>
-            <button class="btn btn-ghost btn-sm" id="prevYearBtn">&larr;</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="prevYearBtn">&larr;</button>
             <strong id="yearLabel">2026</strong>
-            <button class="btn btn-ghost btn-sm" id="nextYearBtn">&rarr;</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="nextYearBtn">&rarr;</button>
           </div>
         </div>
 
@@ -1098,10 +1102,10 @@
     <!-- Backup & Export Footer -->
     <div class="footer-tools">
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="btn btn-ghost btn-sm" id="exportTxtBtn">ดาวน์โหลดบันทึกวันนี้ (.txt)</button>
-        <button class="btn btn-ghost btn-sm" id="exportJsonBtn">สำรองข้อมูลทั้งหมด (.json)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="exportTxtBtn">ดาวน์โหลดบันทึกวันนี้ (.txt)</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">สำรองข้อมูลทั้งหมด (.json)</button>
       </div>
-      <button class="btn btn-del" id="clearDayBtn">ล้างข้อมูลเฉพาะวันนี้</button>
+      <button type="button" class="btn btn-del" id="clearDayBtn">ล้างข้อมูลเฉพาะวันนี้</button>
     </div>
   </main>
 
@@ -1140,6 +1144,41 @@
       { day: "อาทิตย์", focus: "พักผ่อนเต็มที่ (Rest Day)", detail: "พักฟื้นร่างกาย เตรียมวัตถุดิบทำอาหารสำหรับสัปดาห์ถัดไป", duration: "พัก" }
     ];
 
+    // Safe Storage Wrapper (works even in sandboxed previewers without localStorage access)
+    const memoryFallback = {};
+    const safeStorage = {
+      getItem(k) {
+        try {
+          return window.localStorage.getItem(k);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(memoryFallback, k) ? memoryFallback[k] : null;
+        }
+      },
+      setItem(k, v) {
+        try {
+          window.localStorage.setItem(k, v);
+        } catch (e) {
+          memoryFallback[k] = v;
+        }
+      },
+      getAllByPrefix(prefix) {
+        const result = {};
+        try {
+          for (let i = 0; i < window.localStorage.length; i++) {
+            const k = window.localStorage.key(i);
+            if (k && k.startsWith(prefix)) {
+              result[k] = JSON.parse(window.localStorage.getItem(k));
+            }
+          }
+        } catch (e) {
+          Object.keys(memoryFallback).forEach(k => {
+            if (k.startsWith(prefix)) result[k] = JSON.parse(memoryFallback[k]);
+          });
+        }
+        return result;
+      }
+    };
+
     const STORAGE_META = "hp_planner_meta_v2";
     const STORAGE_PLANS = "hp_planner_weekly_v2";
 
@@ -1155,27 +1194,27 @@
 
     function loadMeta() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_META)) || {
+        return JSON.parse(safeStorage.getItem(STORAGE_META)) || {
           goalKcal: "",
           goalMinutes: "",
           startWeight: "115",
           yearlyNote: ""
         };
-      } catch {
+      } catch (e) {
         return { goalKcal: "", goalMinutes: "", startWeight: "115", yearlyNote: "" };
       }
     }
 
     function saveMeta() {
-      localStorage.setItem(STORAGE_META, JSON.stringify(meta));
+      safeStorage.setItem(STORAGE_META, JSON.stringify(meta));
       showSaved();
     }
 
     function loadPlans() {
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_PLANS));
+        const raw = JSON.parse(safeStorage.getItem(STORAGE_PLANS));
         if (raw && raw.meals && raw.workouts) return raw;
-      } catch {}
+      } catch (e) {}
       return {
         meals: JSON.parse(JSON.stringify(DEFAULT_MEAL_PLAN)),
         workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUT_PLAN))
@@ -1183,15 +1222,15 @@
     }
 
     function savePlans() {
-      localStorage.setItem(STORAGE_PLANS, JSON.stringify(plans));
+      safeStorage.setItem(STORAGE_PLANS, JSON.stringify(plans));
       showSaved();
     }
 
     function loadDay(dateStr) {
       try {
-        const raw = JSON.parse(localStorage.getItem(getDayStorageKey(dateStr)));
+        const raw = JSON.parse(safeStorage.getItem(getDayStorageKey(dateStr)));
         if (raw) return raw;
-      } catch {}
+      } catch (e) {}
       return {
         meals: [],
         workouts: [],
@@ -1205,13 +1244,14 @@
     }
 
     function saveDay(dateStr, data) {
-      localStorage.setItem(getDayStorageKey(dateStr), JSON.stringify(data));
+      safeStorage.setItem(getDayStorageKey(dateStr), JSON.stringify(data));
       showSaved();
     }
 
     let saveTimer;
     function showSaved() {
       const el = document.getElementById("saveStatus");
+      if (!el) return;
       el.textContent = "Saved ✓";
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => { el.textContent = "Auto-saved"; }, 1400);
@@ -1225,25 +1265,28 @@
     let dayData = loadDay(currentDate);
 
     // Tab Navigation
+    function activateView(viewName) {
+      document.querySelectorAll(".nav-tab").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === viewName);
+      });
+      document.querySelectorAll(".view-section").forEach(s => {
+        s.classList.toggle("active", s.id === "view-" + viewName);
+      });
+      if (viewName === "yearly") renderYearly();
+      if (viewName === "planner") renderWeeklyPlanner();
+      if (viewName === "daily") renderDaily();
+    }
+
     document.querySelectorAll(".nav-tab").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
-        btn.classList.add("active");
-        const view = btn.dataset.view;
-        document.getElementById("view-" + view).classList.add("active");
-        if (view === "yearly") renderYearly();
+        activateView(btn.dataset.view);
       });
     });
 
     function switchToDaily(dateStr) {
       currentDate = dateStr;
       dayData = loadDay(currentDate);
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
-      document.querySelectorAll(".view-section").forEach(s => s.classList.remove("active"));
-      document.querySelector('.nav-tab[data-view="daily"]').classList.add("active");
-      document.getElementById("view-daily").classList.add("active");
-      renderDaily();
+      activateView("daily");
     }
 
     function shiftDate(days) {
@@ -1302,7 +1345,7 @@
               <div class="log-title">[${escapeHtml(m.type)}] ${escapeHtml(m.name)}</div>
               <div class="log-meta">${details.length ? details.join(" • ") : "บันทึกเมนู"}</div>
             </div>
-            <button class="btn btn-del">ลบ</button>
+            <button type="button" class="btn btn-del">ลบ</button>
           `;
           li.querySelector("button").addEventListener("click", () => {
             dayData.meals.splice(idx, 1);
@@ -1327,7 +1370,7 @@
               <div class="log-title">${escapeHtml(w.type)} ${w.minutes ? "• " + w.minutes + " นาที" : ""}</div>
               <div class="log-meta">${escapeHtml(w.detail || "-")}</div>
             </div>
-            <button class="btn btn-del">ลบ</button>
+            <button type="button" class="btn btn-del">ลบ</button>
           `;
           li.querySelector("button").addEventListener("click", () => {
             dayData.workouts.splice(idx, 1);
@@ -1604,30 +1647,12 @@
       const totalProtein = dayData.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0);
       const totalMin = dayData.workouts.reduce((s, w) => s + (Number(w.minutes) || 0), 0);
 
-      let txt = `=== HEALTH & ROUTINE PLANNER (${currentDate}) ===
-`;
-      txt += `สรุป: ${totalKcal} kcal | โปรตีน ${totalProtein} g | ออกกำลังกาย ${totalMin} นาที | น้ำ ${dayData.water} แก้ว | น้ำหนัก ${dayData.weight || "-"} kg
-
-`;
-      txt += `[อาหาร]
-` + (dayData.meals.length ? dayData.meals.map(m => `- (${m.type}) ${m.name} [${m.kcal || "-"} kcal, ${m.protein || "-"} g]`).join("
-") : "- ไม่มีข้อมูล") + "
-
-";
-      txt += `[ออกกำลังกาย]
-` + (dayData.workouts.length ? dayData.workouts.map(w => `- ${w.type}: ${w.detail} (${w.minutes || "-"} นาที)`).join("
-") : "- ไม่มีข้อมูล") + "
-
-";
-      txt += `[เช็กลิสต์]
-` + DEFAULT_HABITS.map((h, i) => `${dayData.habits[i] ? "[x]" : "[ ]"} ${h}`).join("
-") + "
-
-";
-      txt += `[บันทึก]
-นอน: ${dayData.sleep || "-"} ชม. | สถานะ: ${dayData.energy || "-"}
-โน้ต: ${dayData.note || "-"}
-`;
+      let txt = `=== HEALTH & ROUTINE PLANNER (${currentDate}) ===\n`;
+      txt += `สรุป: ${totalKcal} kcal | โปรตีน ${totalProtein} g | ออกกำลังกาย ${totalMin} นาที | น้ำ ${dayData.water} แก้ว | น้ำหนัก ${dayData.weight || "-"} kg\n\n`;
+      txt += "[อาหาร]\n" + (dayData.meals.length ? dayData.meals.map(m => `- (${m.type}) ${m.name} [${m.kcal || "-"} kcal, ${m.protein || "-"} g]`).join("\n") : "- ไม่มีข้อมูล") + "\n\n";
+      txt += "[ออกกำลังกาย]\n" + (dayData.workouts.length ? dayData.workouts.map(w => `- ${w.type}: ${w.detail} (${w.minutes || "-"} นาที)`).join("\n") : "- ไม่มีข้อมูล") + "\n\n";
+      txt += "[เช็กลิสต์]\n" + DEFAULT_HABITS.map((h, i) => `${dayData.habits[i] ? "[x]" : "[ ]"} ${h}`).join("\n") + "\n\n";
+      txt += `[บันทึก]\nนอน: ${dayData.sleep || "-"} ชม. | สถานะ: ${dayData.energy || "-"}\nโน้ต: ${dayData.note || "-"}\n`;
 
       const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
@@ -1637,11 +1662,7 @@
     });
 
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const dump = {};
-      for (let i = 0; i < localStorage.length; i++) {
-        const k = localStorage.key(i);
-        if (k.startsWith("hp_planner_")) dump[k] = JSON.parse(localStorage.getItem(k));
-      }
+      const dump = safeStorage.getAllByPrefix("hp_planner_");
       const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
