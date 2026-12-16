@@ -3,35 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Health & Routine Planner — Yearly & Daily</title>
+  <title>Daily Calorie &amp; Workout Tracker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Palette from user reference */
       --tomato: #C9483C;
-      --tomato-dark: #A9382E;
+      --tomato-dark: #A8372D;
       --tomato-soft: #FBECEB;
 
       --pool: #76AFC5;
-      --pool-dark: #4E8CA4;
+      --pool-dark: #4B89A1;
       --pool-soft: #EDF5F8;
 
       --lemon: #F0D98C;
-      --lemon-dark: #C8AD55;
+      --lemon-dark: #B99B3B;
       --lemon-soft: #FCF8E8;
 
-      /* Clean Planner Neutrals */
       --bg: #FAF9F5;
-      --surface: #FFFFFF;
-      --surface-alt: #F5F4EF;
-      --border: #E2DFD7;
+      --card: #FFFFFF;
+      --muted-bg: #F4F2EC;
+      --border: #E4E0D8;
       --text: #22252A;
-      --muted: #666C75;
+      --muted: #686E78;
 
-      --radius: 10px;
-      --shadow: 0 1px 3px rgba(34, 37, 42, 0.05), 0 4px 12px rgba(34, 37, 42, 0.03);
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(34, 37, 42, 0.04);
     }
 
     * {
@@ -45,391 +43,336 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.55;
-      font-size: 14.5px;
-      padding-bottom: 56px;
+      font-size: 15px;
+      padding-bottom: 48px;
     }
 
-    /* Top Navigation Bar */
-    .topbar {
-      background: var(--surface);
+    /* Header */
+    header {
+      background: var(--card);
       border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
     }
 
-    .topbar-inner {
-      max-width: 1120px;
+    .header-inner {
+      max-width: 720px;
       margin: 0 auto;
-      padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .brand {
+    .app-title {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .palette-dots {
+    .color-bar {
       display: flex;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .palette-dots span {
-      width: 10px;
-      height: 24px;
+    .color-bar span {
+      width: 7px;
+      height: 22px;
       border-radius: 3px;
     }
 
-    .brand-title h1 {
-      font-size: 1.1rem;
+    .app-title h1 {
+      font-size: 1.05rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text);
     }
 
-    .brand-title p {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    /* View Switcher Tabs */
-    .nav-tabs {
+    .date-controls {
       display: flex;
-      background: var(--surface-alt);
-      padding: 4px;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-controls input[type="date"] {
+      border: 1px solid var(--border);
+      background: var(--muted-bg);
       border-radius: 8px;
-      border: 1px solid var(--border);
-      gap: 4px;
-      position: relative;
-      z-index: 35;
-    }
-
-    .nav-tab {
-      background: transparent;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .nav-tab:hover {
-      color: var(--text);
-    }
-
-    .nav-tab.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    .nav-tab.active[data-view="daily"] {
-      border-bottom: 2px solid var(--tomato);
-    }
-
-    .nav-tab.active[data-view="planner"] {
-      border-bottom: 2px solid var(--pool-dark);
-    }
-
-    .nav-tab.active[data-view="yearly"] {
-      border-bottom: 2px solid var(--lemon-dark);
-    }
-
-    .save-pill {
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: var(--muted);
-      background: var(--surface-alt);
-      padding: 5px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1120px;
-      margin: 20px auto 0;
-      padding: 0 20px;
-    }
-
-    .notice-bar {
-      background: var(--lemon-soft);
-      border: 1px solid var(--lemon);
-      border-left: 4px solid var(--tomato);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 0.83rem;
-      color: #4A4228;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    /* Cards & Grids */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .card-header h2 {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .dot-tomato { background: var(--tomato); }
-    .dot-pool { background: var(--pool-dark); }
-    .dot-lemon { background: var(--lemon-dark); }
-
-    .tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 9px;
-      border-radius: 5px;
-    }
-
-    .tag-tomato { background: var(--tomato-soft); color: var(--tomato-dark); }
-    .tag-pool { background: var(--pool-soft); color: var(--pool-dark); }
-    .tag-lemon { background: var(--lemon-soft); color: #6E5B1E; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 18px;
-    }
-
-    /* Date Bar in Daily View */
-    .date-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
-    }
-
-    .date-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .date-nav input[type="date"] {
       padding: 6px 10px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--text);
-      background: var(--bg);
     }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover {
+      background: var(--muted-bg);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 720px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
-    .kpi-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px 14px;
-      background: var(--bg);
-    }
-
-    .kpi-box.tomato-accent { border-top: 3px solid var(--tomato); }
-    .kpi-box.pool-accent { border-top: 3px solid var(--pool); }
-    .kpi-box.lemon-accent { border-top: 3px solid var(--lemon); }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .kpi-val {
-      font-size: 1.3rem;
+    .card-top h2 {
+      font-size: 1rem;
       font-weight: 700;
-      margin: 2px 0;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pill-tomato { background: var(--tomato-soft); color: var(--tomato-dark); }
+    .pill-pool { background: var(--pool-soft); color: var(--pool-dark); }
+    .pill-lemon { background: var(--lemon-soft); color: #6B581C; }
+
+    /* Calorie Dashboard */
+    .cal-hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .cal-main-num {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: var(--text);
     }
 
-    .kpi-sub {
+    .cal-main-num span {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: var(--muted-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pool);
+      border-radius: 999px;
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .mini-box .lbl {
       font-size: 0.76rem;
       color: var(--muted);
     }
 
-    /* Forms & Inputs */
-    .target-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--border);
+    .mini-box .val {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 2px;
     }
 
-    .field {
+    /* Meal Selector & Quick Add Chips */
+    .meal-tabs {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
-    .field label {
-      font-size: 0.78rem;
-      font-weight: 600;
+    .meal-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .meal-tab.active {
+      background: var(--tomato);
+      border-color: var(--tomato);
+      color: #FFFFFF;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quick-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--tomato);
+      background: var(--tomato-soft);
+    }
+
+    .quick-btn strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .quick-btn span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Custom Inputs */
+    .custom-row {
+      display: grid;
+      grid-template-columns: 1fr 88px 88px auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .custom-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .custom-row input[type="text"] {
+        grid-column: 1 / -1;
+      }
+      .custom-row button {
+        grid-column: 1 / -1;
+      }
     }
 
     input[type="text"],
     input[type="number"],
-    select,
-    textarea {
+    select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 8px;
       font-family: inherit;
       font-size: 0.88rem;
       color: var(--text);
       background: #FFFFFF;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus, select:focus {
       outline: none;
       border-color: var(--pool-dark);
     }
 
-    .entry-form {
-      display: grid;
-      grid-template-columns: 125px 1fr 105px 105px auto;
-      gap: 8px;
-      align-items: end;
-      margin-bottom: 12px;
-    }
-
-    .workout-form {
-      display: grid;
-      grid-template-columns: 165px 1fr 105px auto;
-      gap: 8px;
-      align-items: end;
-      margin-bottom: 12px;
-    }
-
-    @media (max-width: 760px) {
-      .entry-form, .workout-form {
-        grid-template-columns: 1fr 1fr;
-      }
-      .entry-form button, .workout-form button {
-        grid-column: 1 / -1;
-      }
-    }
-
-    /* Buttons */
-    .btn {
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 8px 13px;
-      border-radius: 6px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-tomato {
+    .btn-primary {
       background: var(--tomato);
       color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .btn-tomato:hover { background: var(--tomato-dark); }
+
+    .btn-primary:hover {
+      background: var(--tomato-dark);
+    }
 
     .btn-pool {
       background: var(--pool-dark);
       color: #FFFFFF;
-    }
-    .btn-pool:hover { background: #3D768C; }
-
-    .btn-ghost {
-      background: var(--surface);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-ghost:hover { background: var(--surface-alt); }
-
-    .btn-sm {
-      padding: 5px 9px;
-      font-size: 0.78rem;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .btn-del {
-      background: transparent;
-      color: var(--tomato);
-      padding: 4px 8px;
-      font-size: 0.78rem;
+    .btn-pool:hover {
+      background: #3D7489;
     }
-    .btn-del:hover { background: var(--tomato-soft); }
 
     /* Log Lists */
     .log-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .log-item {
@@ -437,750 +380,375 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 9px 12px;
+      padding: 10px 12px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 7px;
+      border-radius: 10px;
     }
 
-    .log-title {
+    .log-item-title {
       font-weight: 600;
       font-size: 0.88rem;
     }
 
-    .log-meta {
-      font-size: 0.78rem;
+    .log-item-meta {
+      font-size: 0.77rem;
       color: var(--muted);
     }
 
-    .empty-msg {
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: var(--tomato);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .btn-del:hover {
+      background: var(--tomato-soft);
+    }
+
+    .empty-box {
       text-align: center;
       padding: 14px;
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--muted);
       background: var(--bg);
       border: 1px dashed var(--border);
-      border-radius: 7px;
+      border-radius: 10px;
     }
 
-    /* Checklist & Hydration */
+    /* Workout Section */
+    .workout-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      border: 1px solid #C5DFEA;
+      background: var(--pool-soft);
+      color: #2A5769;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: #DCECF3;
+    }
+
+    .workout-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 85px auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .workout-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .workout-row input[type="text"],
+      .workout-row button {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .who-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--lemon-soft);
+      border: 1px solid var(--lemon);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      color: #524722;
+    }
+
+    /* Habits, Water, Weight */
     .habit-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
+      margin-bottom: 14px;
     }
 
-    .habit-row {
+    .habit-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
+      padding: 10px 12px;
       background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
       cursor: pointer;
       user-select: none;
-      font-size: 0.87rem;
+      font-size: 0.88rem;
     }
 
-    .habit-row input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
+    .habit-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
       accent-color: var(--tomato);
     }
 
-    .habit-row.checked span {
+    .habit-item.done span {
       text-decoration: line-through;
       color: var(--muted);
     }
 
-    .water-bar {
-      margin-top: 12px;
-      padding: 10px 12px;
-      background: var(--pool-soft);
-      border: 1px solid #C8E0EA;
-      border-radius: 7px;
+    .tracker-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .tracker-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sub-card {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
     }
 
-    .water-btns {
+    .water-controls {
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .water-btns button {
-      width: 28px;
-      height: 28px;
-      border-radius: 5px;
-      border: 1px solid var(--pool-dark);
-      background: var(--surface);
-      color: var(--pool-dark);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Weekly Planner Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table.planner-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    table.planner-table th {
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      border-bottom: 2px solid var(--border);
-    }
-
-    table.planner-table.meal-theme th {
-      background: var(--lemon-soft);
-      color: #5C4D1B;
-    }
-
-    table.planner-table.workout-theme th {
-      background: var(--pool-soft);
-      color: #2D5A6B;
-    }
-
-    table.planner-table td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    table.planner-table tr:hover td {
-      background: #FCFBF8;
-    }
-
-    .day-cell {
-      font-weight: 700;
-      white-space: nowrap;
-      width: 90px;
-      color: var(--text);
-    }
-
-    .cell-input {
-      width: 100%;
-      border: 1px solid transparent;
-      background: transparent;
-      padding: 5px 7px;
-      border-radius: 5px;
-      font-family: inherit;
-      font-size: 0.84rem;
-      color: var(--text);
-      resize: vertical;
-      min-height: 44px;
-    }
-
-    .cell-input:hover {
-      border-color: var(--border);
-      background: #FFFFFF;
-    }
-
-    .cell-input:focus {
-      outline: none;
-      border-color: var(--pool-dark);
-      background: #FFFFFF;
-    }
-
-    /* Yearly Calendar Grid */
-    .year-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .year-legend {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .legend-box {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-
-    .months-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-    }
-
-    .month-card {
-      border: 1px solid var(--border);
+    .water-controls button {
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
-      padding: 12px;
-      background: var(--bg);
-    }
-
-    .month-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .month-title span.count {
-      font-size: 0.74rem;
-      font-weight: 600;
+      border: 1px solid var(--pool-dark);
+      background: #FFFFFF;
       color: var(--pool-dark);
-      background: var(--pool-soft);
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-    }
-
-    .cal-day {
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.74rem;
-      border-radius: 4px;
-      background: var(--surface);
-      border: 1px solid transparent;
-      color: var(--text);
+      font-weight: 700;
+      font-size: 1rem;
       cursor: pointer;
     }
 
-    .cal-day:hover {
-      border-color: var(--pool-dark);
-    }
-
-    .cal-day.empty {
-      background: transparent;
-      cursor: default;
-      border: none;
-    }
-
-    .cal-day.has-log {
-      background: var(--pool);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .cal-day.has-workout {
-      background: var(--tomato);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    .cal-day.is-today {
-      outline: 2px solid var(--lemon-dark);
-      font-weight: 700;
-    }
-
-    /* Reference Grid */
-    .ref-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-    }
-
-    .ref-item {
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: var(--bg);
-      font-size: 0.83rem;
-    }
-
-    .ref-item strong {
-      display: block;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-
-    .footer-tools {
+    .footer-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
-      margin-top: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-top: 4px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="palette-dots" title="Tomato Red • Pool Blue • Lemon Cream">
+  <header>
+    <div class="header-inner">
+      <div class="app-title">
+        <div class="color-bar">
           <span style="background: var(--tomato);"></span>
           <span style="background: var(--pool);"></span>
           <span style="background: var(--lemon);"></span>
         </div>
-        <div class="brand-title">
-          <h1>Health &amp; Routine Planner</h1>
-          <p>Yearly Overview • Weekly Schedule • Daily Journal</p>
-        </div>
+        <h1>บันทึกแคลอรี &amp; ออกกำลังกาย</h1>
       </div>
 
-      <nav class="nav-tabs" role="tablist">
-        <button type="button" class="nav-tab active" data-view="daily">Daily Journal</button>
-        <button type="button" class="nav-tab" data-view="planner">ตารางอาหาร &amp; ออกกำลังกาย</button>
-        <button type="button" class="nav-tab" data-view="yearly">Yearly Overview</button>
-      </nav>
-
-      <div class="save-pill" id="saveStatus">Auto-saved</div>
+      <div class="date-controls">
+        <button type="button" class="icon-btn" id="prevDayBtn">&larr;</button>
+        <input type="date" id="datePicker" />
+        <button type="button" class="icon-btn" id="nextDayBtn">&rarr;</button>
+        <button type="button" class="icon-btn" id="todayBtn">วันนี้</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="notice-bar">
-      <span><strong>บันทึกสำหรับการใช้งาน:</strong> เว็บนี้เป็นสมุดวางแผนและจดบันทึกส่วนตัว ตัวเลขเป้าหมายแคลอรีและระยะเวลาการออกกำลังกายควรกรอกตามคำแนะนำของแพทย์หรือนักกำหนดอาหารที่ดูแลคุณ</span>
-      <span class="tag tag-tomato">งดเว้น: อะโวคาโด • กล้วย • นมวัว</span>
-    </div>
-
-    <!-- ==================== VIEW 1: DAILY PLANNER & JOURNAL ==================== -->
-    <section id="view-daily" class="view-section active">
-      <div class="date-toolbar">
-        <div class="date-nav">
-          <button type="button" class="btn btn-ghost btn-sm" id="prevDayBtn">&larr; ก่อนหน้า</button>
-          <input type="date" id="journalDate" />
-          <button type="button" class="btn btn-ghost btn-sm" id="nextDayBtn">ถัดไป &rarr;</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="todayBtn">วันนี้</button>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-pool btn-sm" id="importFromPlanBtn">ดึงเมนู/ตารางฝึกของวันนี้จาก Planner</button>
-        </div>
+    <!-- 1. Calorie Budget Card -->
+    <section class="card">
+      <div class="card-top">
+        <h2>โควตาพลังงานวันนี้</h2>
+        <span class="pill pill-lemon">เป้าหมายแพทย์: 1,800 – 1,900 kcal</span>
       </div>
 
-      <!-- Daily KPI & Targets -->
-      <div class="card">
-        <div class="card-header">
-          <h2><span class="dot dot-tomato"></span> ภาพรวมประจำวัน &amp; เป้าหมายส่วนตัว</h2>
-          <span class="tag tag-lemon" id="dayNameBadge">วันพุธ</span>
-        </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-box tomato-accent">
-            <div class="kpi-label">พลังงานที่บันทึก</div>
-            <div class="kpi-val" id="kpiKcal">0 kcal</div>
-            <div class="kpi-sub" id="kpiKcalTarget">เป้าหมาย: ระบุตามคำแนะนำแพทย์</div>
-          </div>
-          <div class="kpi-box pool-accent">
-            <div class="kpi-label">โปรตีนรวม</div>
-            <div class="kpi-val" id="kpiProtein">0 g</div>
-            <div class="kpi-sub">จากมื้ออาหารที่บันทึก</div>
-          </div>
-          <div class="kpi-box lemon-accent">
-            <div class="kpi-label">เวลาออกกำลังกาย</div>
-            <div class="kpi-val" id="kpiMinutes">0 นาที</div>
-            <div class="kpi-sub" id="kpiMinTarget">เป้าหมาย: ระบุตามความเหมาะสม</div>
-          </div>
-          <div class="kpi-box pool-accent">
-            <div class="kpi-label">น้ำดื่มวันนี้</div>
-            <div class="kpi-val" id="kpiWater">0 แก้ว</div>
-            <div class="kpi-sub">แก้วละ ~250 มล.</div>
-          </div>
-        </div>
-
-        <div class="target-row">
-          <div class="field">
-            <label for="goalKcal">เป้าหมายพลังงาน/วัน (kcal)</label>
-            <input type="number" id="goalKcal" placeholder="กรอกตามคำแนะนำผู้เชี่ยวชาญ" min="0" />
-          </div>
-          <div class="field">
-            <label for="goalMinutes">เป้าหมายการเคลื่อนไหว/วัน (นาที)</label>
-            <input type="number" id="goalMinutes" placeholder="เช่น 20, 30" min="0" />
-          </div>
-          <div class="field">
-            <label for="goalWeightStart">น้ำหนักเริ่มต้น (kg)</label>
-            <input type="number" id="goalWeightStart" step="0.1" placeholder="115" />
-          </div>
-          <div class="field">
-            <label for="dayWeight">น้ำหนักที่ชั่งวันนี้ (kg - ไม่บังคับ)</label>
-            <input type="number" id="dayWeight" step="0.1" placeholder="บันทึกเมื่อชั่ง" />
-          </div>
-        </div>
+      <div class="cal-hero">
+        <div class="cal-main-num"><span id="totalKcal" style="font-size: 2rem; font-weight: 700; color: var(--text);">0</span> <span>/ 1,800–1,900 kcal</span></div>
+        <span class="pill pill-pool" id="remainingBadge">เหลืออีก 1,800 – 1,900 kcal</span>
       </div>
 
-      <!-- Meal & Workout Logs -->
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2><span class="dot dot-tomato"></span> บันทึกการกินอาหาร (Meal Log)</h2>
-            <span class="tag tag-tomato">สัดส่วนจาน 2:1:1</span>
-          </div>
-
-          <div class="entry-form">
-            <div class="field">
-              <label for="mealType">มื้อ</label>
-              <select id="mealType">
-                <option value="เช้า">มื้อเช้า</option>
-                <option value="กลางวัน">มื้อกลางวัน</option>
-                <option value="เย็น">มื้อเย็น</option>
-                <option value="ว่าง">มื้อว่าง</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="mealName">เมนู / ปริมาณ</label>
-              <input type="text" id="mealName" placeholder="เช่น ปลานิลนึ่ง + ข้าวขาว 1 ทัพพี + ผักต้ม" />
-            </div>
-            <div class="field">
-              <label for="mealKcal">kcal</label>
-              <input type="number" id="mealKcal" placeholder="ไม่บังคับ" min="0" />
-            </div>
-            <div class="field">
-              <label for="mealProtein">โปรตีน (g)</label>
-              <input type="number" id="mealProtein" placeholder="ไม่บังคับ" min="0" />
-            </div>
-            <button type="button" class="btn btn-tomato" id="addMealBtn">เพิ่ม</button>
-          </div>
-
-          <ul class="log-list" id="mealList"></ul>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2><span class="dot dot-pool"></span> บันทึกการออกกำลังกาย (Workout Log)</h2>
-            <span class="tag tag-pool">บอดี้เวท &amp; คาร์ดิโอ</span>
-          </div>
-
-          <div class="workout-form">
-            <div class="field">
-              <label for="workoutType">ประเภท</label>
-              <select id="workoutType">
-                <option value="บอดี้เวท (หลัก)">บอดี้เวท (หลัก)</option>
-                <option value="คาร์ดิโอ (รอง)">คาร์ดิโอ (รอง)</option>
-                <option value="ยืดเหยียด / พักฟื้น">ยืดเหยียด / พักฟื้น</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="workoutDetail">ท่าฝึก / กิจกรรม</label>
-              <input type="text" id="workoutDetail" placeholder="เช่น สควอทเกาะเก้าอี้, วิดพื้นกำแพง, เดินเร็ว" />
-            </div>
-            <div class="field">
-              <label for="workoutMinutes">เวลา (นาที)</label>
-              <input type="number" id="workoutMinutes" placeholder="นาที" min="0" />
-            </div>
-            <button type="button" class="btn btn-pool" id="addWorkoutBtn">เพิ่ม</button>
-          </div>
-
-          <ul class="log-list" id="workoutList"></ul>
-        </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <!-- Daily Checklist & Journal Reflection -->
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <h2><span class="dot dot-lemon"></span> เช็กลิสต์นิสัยประจำวัน</h2>
-          </div>
-
-          <div class="habit-list" id="habitChecklist"></div>
-
-          <div class="water-bar">
-            <div>
-              <strong style="font-size: 0.86rem;">บันทึกการดื่มน้ำเปล่า</strong>
-              <div style="font-size: 0.76rem; color: var(--muted);">กด + เมื่อดื่มครบ 1 แก้ว</div>
-            </div>
-            <div class="water-btns">
-              <button type="button" id="waterMinus" aria-label="ลดจำนวนน้ำ">-</button>
-              <strong id="waterInline" style="min-width: 24px; text-align: center;">0</strong>
-              <button type="button" id="waterPlus" aria-label="เพิ่มจำนวนน้ำ">+</button>
-            </div>
-          </div>
+      <div class="mini-stats">
+        <div class="mini-box">
+          <div class="lbl">โปรตีนรวม</div>
+          <div class="val" id="totalProtein">0 g</div>
         </div>
-
-        <div class="card">
-          <div class="card-header">
-            <h2><span class="dot dot-pool"></span> บันทึกประจำวัน (Daily Reflection)</h2>
-          </div>
-
-          <div class="grid-2" style="gap: 10px; margin-bottom: 10px;">
-            <div class="field">
-              <label for="sleepHours">ชั่วโมงการนอน (ชม.)</label>
-              <input type="number" id="sleepHours" step="0.5" min="0" max="24" placeholder="เช่น 7.5" />
-            </div>
-            <div class="field">
-              <label for="energyLevel">สภาพร่างกาย / ความหิว</label>
-              <select id="energyLevel">
-                <option value="">-- เลือกสถานะ --</option>
-                <option value="สดชื่น มีแรงดี อิ่มสบายท้อง">สดชื่น มีแรงดี อิ่มสบายท้อง</option>
-                <option value="ปกติ ทำตามแผนได้เรื่อยๆ">ปกติ ทำตามแผนได้เรื่อยๆ</option>
-                <option value="ล้าเล็กน้อย / หิวระหว่างมื้อ">ล้าเล็กน้อย / หิวระหว่างมื้อ</option>
-                <option value="เมื่อยล้า / ควรเน้นพักผ่อน">เมื่อยล้า / ควรเน้นพักผ่อน</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="journalNote">โน้ตบันทึกประจำวัน</label>
-            <textarea id="journalNote" rows="4" placeholder="บันทึกสิ่งที่ทำได้ดี อาการปวดเมื่อยข้อต่อ หรือสิ่งที่อยากปรับในวันพรุ่งนี้..."></textarea>
-          </div>
+        <div class="mini-box">
+          <div class="lbl">ออกกำลังกายวันนี้</div>
+          <div class="val" id="todayMinutes">0 นาที</div>
+        </div>
+        <div class="mini-box">
+          <div class="lbl">สะสมสัปดาห์นี้</div>
+          <div class="val" id="weekMinutes">0 นาที</div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: WEEKLY MEAL & WORKOUT PLANNER ==================== -->
-    <section id="view-planner" class="view-section">
-      <!-- Weekly Meal Schedule -->
-      <div class="card">
-        <div class="card-header">
-          <h2><span class="dot dot-lemon"></span> ตารางวางแผนอาหาร 7 วัน (แก้ไขได้ตามปริมาณที่ผู้เชี่ยวชาญแนะนำ)</h2>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <span class="tag tag-lemon">วัตถุดิบที่มี • งดอะโวคาโด/กล้วย/นมวัว</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="resetMealPlanBtn">รีเซ็ตตัวอย่าง</button>
-          </div>
-        </div>
-        <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
-          โครงสร้างเมนูด้านล่างจัดจากวัตถุดิบในตู้เย็นของคุณ (ปลานิล ไข่ไก่ สะโพกไก่ลอกหนัง หมูสันคอตัดมัน ข้าวขาว และผักตามฤดูกาล) คุณสามารถคลิกพิมพ์แก้ไขปริมาณข้าว/เนื้อสัตว์ในแต่ละช่องได้โดยตรง
-        </p>
-        <div class="table-wrap">
-          <table class="planner-table meal-theme">
-            <thead>
-              <tr>
-                <th>วัน</th>
-                <th>มื้อเช้า</th>
-                <th>มื้อกลางวัน</th>
-                <th>มื้อเย็น</th>
-              </tr>
-            </thead>
-            <tbody id="weeklyMealBody"></tbody>
-          </table>
-        </div>
+    <!-- 2. Food Logger Card -->
+    <section class="card">
+      <div class="card-top">
+        <h2>บันทึกการกินอาหาร</h2>
+        <span class="pill pill-tomato">งด: อะโวคาโด • กล้วย • นมวัว</span>
       </div>
 
-      <!-- Weekly Workout Schedule -->
-      <div class="card">
-        <div class="card-header">
-          <h2><span class="dot dot-pool"></span> ตารางวางแผนออกกำลังกาย 7 วัน (เน้นบอดี้เวท + คาร์ดิโอถนอมข้อต่อ)</h2>
-          <div style="display: flex; gap: 8px; align-items: center;">
-            <span class="tag tag-pool">Low-Impact Focus</span>
-            <button type="button" class="btn btn-ghost btn-sm" id="resetWorkoutPlanBtn">รีเซ็ตตัวอย่าง</button>
-          </div>
-        </div>
-        <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 12px;">
-          อ้างอิงแนวทางทั่วไปสำหรับผู้ใหญ่ (WHO): ฝึกความแข็งแรงกล้ามเนื้อ (บอดี้เวท) อย่างน้อย 2 วัน/สัปดาห์ และสะสมคาร์ดิโอความหนักปานกลาง ~150 นาที/สัปดาห์ (ผู้เริ่มต้นสามารถเริ่มจากช่วงสั้นๆ ที่ไม่เจ็บข้อต่อ แล้วกรอกจำนวนนาทีที่เหมาะสมในช่องด้านล่าง)
-        </p>
-        <div class="table-wrap">
-          <table class="planner-table workout-theme">
-            <thead>
-              <tr>
-                <th>วัน</th>
-                <th>โฟกัสหลัก</th>
-                <th>รายละเอียดท่าฝึก (บอดี้เวท / คาร์ดิโอ)</th>
-                <th style="width: 150px;">เวลาที่ตั้งไว้</th>
-              </tr>
-            </thead>
-            <tbody id="weeklyWorkoutBody"></tbody>
-          </table>
-        </div>
+      <div class="meal-tabs" id="mealTabs">
+        <button type="button" class="meal-tab active" data-meal="มื้อเช้า">มื้อเช้า</button>
+        <button type="button" class="meal-tab" data-meal="มื้อกลางวัน">มื้อกลางวัน</button>
+        <button type="button" class="meal-tab" data-meal="มื้อเย็น">มื้อเย็น</button>
+        <button type="button" class="meal-tab" data-meal="มื้อว่าง">มื้อว่าง</button>
       </div>
 
-      <!-- Ingredient Reference -->
-      <div class="card">
-        <div class="card-header">
-          <h2><span class="dot dot-tomato"></span> ข้อมูลอ้างอิงวัตถุดิบในตู้เย็น (ค่าเฉลี่ยก่อนปรุง)</h2>
-          <span class="tag tag-tomato">สำหรับใช้อ้างอิงคำนวณ</span>
-        </div>
-        <div class="ref-grid">
-          <div class="ref-item">
-            <strong>ปลานิล (เนื้อล้วน 100 กรัม)</strong>
-            <span>พลังงาน ~95–110 kcal • โปรตีน ~20 g</span>
-          </div>
-          <div class="ref-item">
-            <strong>ไข่ไก่ (1 ฟอง เบอร์ 2–3)</strong>
-            <span>พลังงาน ~70–80 kcal • โปรตีน ~6–7 g</span>
-          </div>
-          <div class="ref-item">
-            <strong>สะโพกไก่ลอกหนัง (100 กรัม)</strong>
-            <span>พลังงาน ~120–140 kcal • โปรตีน ~19–20 g</span>
-          </div>
-          <div class="ref-item">
-            <strong>หมูสันคอตัดมัน (100 กรัม)</strong>
-            <span>พลังงาน ~180–220 kcal • โปรตีน ~17–19 g</span>
-          </div>
-          <div class="ref-item">
-            <strong>ข้าวสวยข้าวขาว (1 ทัพพี ~65 กรัม)</strong>
-            <span>พลังงาน ~80–90 kcal • โปรตีน ~1.5–2 g</span>
-          </div>
-          <div class="ref-item">
-            <strong>ผักใบเขียว / กะหล่ำปลี / แตงกวา (100 กรัม)</strong>
-            <span>พลังงาน ~15–25 kcal • เพิ่มกากใยให้อิ่มท้อง</span>
-          </div>
-        </div>
+      <div class="section-sub">กดเพิ่มด่วนจากวัตถุดิบในตู้เย็น (ค่าประมาณก่อนปรุง):</div>
+      <div class="quick-grid" id="quickFoods"></div>
+
+      <div class="section-sub">หรือพิมพ์เพิ่มเมนูเอง:</div>
+      <div class="custom-row">
+        <input type="text" id="customFoodName" placeholder="ชื่อเมนู เช่น ต้มยำปลานิลน้ำใส" />
+        <input type="number" id="customFoodKcal" placeholder="kcal" min="0" />
+        <input type="number" id="customFoodProtein" placeholder="โปรตีน (g)" min="0" />
+        <button type="button" class="btn-primary" id="addCustomFoodBtn">+ เพิ่ม</button>
+      </div>
+
+      <ul class="log-list" id="foodLogList"></ul>
+    </section>
+
+    <!-- 3. Workout Logger Card -->
+    <section class="card">
+      <div class="card-top">
+        <h2>บันทึกการออกกำลังกาย</h2>
+        <span class="pill pill-pool">บอดี้เวทหลัก • คาร์ดิโอรอง</span>
+      </div>
+
+      <div class="section-sub">กดบันทึกด่วน (เน้นท่าถนอมข้อต่อ):</div>
+      <div class="workout-presets">
+        <button type="button" class="preset-chip" data-type="บอดี้เวท" data-detail="บอดี้เวท (สควอทเก้าอี้ / วิดพื้นกำแพง)" data-min="15">+ บอดี้เวท 15 นาที</button>
+        <button type="button" class="preset-chip" data-type="บอดี้เวท" data-detail="บอดี้เวททั่วตัว" data-min="20">+ บอดี้เวท 20 นาที</button>
+        <button type="button" class="preset-chip" data-type="คาร์ดิโอ" data-detail="เดินเร็ว / เดินย่ำเท้าอยู่กับที่" data-min="20">+ คาร์ดิโอ 20 นาที</button>
+        <button type="button" class="preset-chip" data-type="คาร์ดิโอ" data-detail="เดินต่อเนื่อง / ปั่นจักรยาน" data-min="30">+ คาร์ดิโอ 30 นาที</button>
+      </div>
+
+      <div class="workout-row">
+        <select id="workoutType">
+          <option value="บอดี้เวท">บอดี้เวท (หลัก)</option>
+          <option value="คาร์ดิโอ">คาร์ดิโอ (รอง)</option>
+          <option value="ยืดเหยียด">ยืดเหยียด / พักฟื้น</option>
+        </select>
+        <input type="text" id="workoutDetail" placeholder="ท่าที่ฝึก / กิจกรรม" />
+        <input type="number" id="workoutMinutes" placeholder="นาที" min="1" />
+        <button type="button" class="btn-pool" id="addWorkoutBtn">+ บันทึก</button>
+      </div>
+
+      <ul class="log-list" id="workoutLogList"></ul>
+
+      <div class="who-note">
+        <strong>หลักการทั่วไป:</strong> คุณไม่จำเป็นต้องออกกำลังกายเพื่อเผาผลาญให้เท่ากับแคลอรีที่กิน เพราะกรอบ 1,800–1,900 kcal เป็นการคุมพลังงานเข้าอยู่แล้ว แนวทางทั่วไปสำหรับผู้ใหญ่ (WHO) แนะนำบอดี้เวทอย่างน้อย 2 วัน/สัปดาห์ และคาร์ดิโอระดับปานกลางสะสมประมาณ 150 นาที/สัปดาห์ โดยเริ่มจากเวลาสั้นๆ ที่ไม่เจ็บข้อต่อครับ
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: YEARLY OVERVIEW ==================== -->
-    <section id="view-yearly" class="view-section">
-      <div class="card">
-        <div class="year-header">
+    <!-- 4. Daily Checklist, Water & Weight -->
+    <section class="card">
+      <div class="card-top">
+        <h2>เช็กลิสต์นิสัย &amp; น้ำหนักตัว</h2>
+        <span class="pill pill-lemon" id="weightDiffBadge">เริ่มต้น: 115 kg</span>
+      </div>
+
+      <div class="habit-list" id="habitList"></div>
+
+      <div class="tracker-split">
+        <div class="sub-card">
           <div>
-            <h2 style="font-size: 1.05rem; font-weight: 700;">Yearly Consistency Overview (<span id="yearDisplay">2026</span>)</h2>
-            <p style="font-size: 0.8rem; color: var(--muted);">คลิกที่วันที่ในปฏิทินเพื่อเปิดดูหรือแก้ไขบันทึกของวันนั้น</p>
+            <strong style="font-size: 0.88rem;">ดื่มน้ำเปล่าวันนี้</strong>
+            <div style="font-size: 0.76rem; color: var(--muted);">กด + เมื่อดื่มครบ 1 แก้ว</div>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-            <div class="year-legend">
-              <span><i class="legend-box" style="background: var(--pool);"></i>บันทึกอาหาร/นิสัย</span>
-              <span><i class="legend-box" style="background: var(--tomato);"></i>มีออกกำลังกาย</span>
-              <span><i class="legend-box" style="background: #fff; border: 2px solid var(--lemon-dark);"></i>วันนี้</span>
-            </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="prevYearBtn">&larr;</button>
-            <strong id="yearLabel">2026</strong>
-            <button type="button" class="btn btn-ghost btn-sm" id="nextYearBtn">&rarr;</button>
+          <div class="water-controls">
+            <button type="button" id="waterMinus">-</button>
+            <strong id="waterCount" style="min-width: 26px; text-align: center;">0</strong>
+            <button type="button" id="waterPlus">+</button>
           </div>
         </div>
 
-        <div class="kpi-grid" style="margin-bottom: 18px;">
-          <div class="kpi-box pool-accent">
-            <div class="kpi-label">วันที่บันทึกข้อมูลในปีนี้</div>
-            <div class="kpi-val" id="yearLoggedDays">0 วัน</div>
-            <div class="kpi-sub">ความสม่ำเสมอคือกุญแจสำคัญ</div>
+        <div class="sub-card">
+          <div>
+            <strong style="font-size: 0.88rem;">น้ำหนักวันนี้ (kg)</strong>
+            <div style="font-size: 0.76rem; color: var(--muted);">บันทึกเฉพาะวันที่ชั่ง</div>
           </div>
-          <div class="kpi-box tomato-accent">
-            <div class="kpi-label">วันที่ออกกำลังกายในปีนี้</div>
-            <div class="kpi-val" id="yearWorkoutDays">0 วัน</div>
-            <div class="kpi-sub">สะสมตามความพร้อมของร่างกาย</div>
-          </div>
-          <div class="kpi-box lemon-accent">
-            <div class="kpi-label">น้ำหนักล่าสุดที่บันทึก</div>
-            <div class="kpi-val" id="yearLatestWeight">- kg</div>
-            <div class="kpi-sub" id="yearStartWeightSub">เริ่มต้น: 115 kg</div>
-          </div>
-        </div>
-
-        <div class="months-grid" id="monthsGrid"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h2><span class="dot dot-lemon"></span> เป้าหมายรายปี &amp; บันทึกภาพรวม (Yearly Notes)</h2>
-        </div>
-        <div class="field">
-          <label for="yearlyNote">โน้ตสรุปเป้าหมายสุขภาพประจำปี</label>
-          <textarea id="yearlyNote" rows="3" placeholder="เช่น โฟกัสการสร้างนิสัยกินโปรตีนให้พอในทุกมื้อ ฝึกบอดี้เวทสม่ำเสมอโดยไม่บาดเจ็บข้อเข่า..."></textarea>
+          <input type="number" id="weightInput" step="0.1" placeholder="115.0" style="width: 95px; text-align: right; font-weight: 700;" />
         </div>
       </div>
     </section>
 
-    <!-- Backup & Export Footer -->
-    <div class="footer-tools">
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-ghost btn-sm" id="exportTxtBtn">ดาวน์โหลดบันทึกวันนี้ (.txt)</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn">สำรองข้อมูลทั้งหมด (.json)</button>
+    <div class="footer-bar">
+      <span id="saveIndicator">บันทึกอัตโนมัติบนเครื่องนี้แล้ว</span>
+      <div style="display: flex; gap: 10px;">
+        <button type="button" class="icon-btn" id="exportBtn">ดาวน์โหลดบันทึกวันนี้ (.txt)</button>
+        <button type="button" class="btn-del" id="clearDayBtn">ล้างข้อมูลวันนี้</button>
       </div>
-      <button type="button" class="btn btn-del" id="clearDayBtn">ล้างข้อมูลเฉพาะวันนี้</button>
     </div>
   </main>
 
   <script>
-    const THAI_DAYS = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
-    const THAI_MONTHS = [
-      "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
-      "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
+    const START_WEIGHT = 115;
+    const TARGET_MIN = 1800;
+    const TARGET_MAX = 1900;
+
+    const FRIDGE_ITEMS = [
+      { name: "ข้าวขาว 1 ทัพพี", kcal: 85, protein: 2 },
+      { name: "ไข่ไก่ 1 ฟอง", kcal: 75, protein: 6 },
+      { name: "ปลานิล 100g", kcal: 105, protein: 20 },
+      { name: "สะโพกไก่ลอกหนัง 100g", kcal: 130, protein: 20 },
+      { name: "หมูสันคอตัดมัน 100g", kcal: 200, protein: 18 },
+      { name: "ผักต้ม / ผักสด 1 จาน", kcal: 25, protein: 1 },
+      { name: "น้ำมัน / ซอสปรุงรส", kcal: 50, protein: 0 }
     ];
 
-    const DEFAULT_HABITS = [
-      "จัดสัดส่วนจาน 2:1:1 (มีผักร่วมในมื้ออาหาร)",
+    const HABITS = [
+      "กินผักร่วมในมื้ออาหาร (ช่วยให้อิ่มท้องนาน)",
       "เลี่ยงเครื่องดื่มที่มีน้ำตาล ชานม น้ำอัดลม",
-      "ปรุงแบบต้ม นึ่ง ย่าง อบ หรือผัดใช้น้ำมันน้อย",
       "ลอกหนังไก่ / ตัดมันส่วนเกินออกก่อนปรุง",
-      "พักผ่อนนอนหลับให้เพียงพอ"
+      "ปรุงแบบต้ม นึ่ง ย่าง อบ หรือผัดใช้น้ำมันน้อย",
+      "นอนพักผ่อนให้เพียงพอ"
     ];
 
-    const DEFAULT_MEAL_PLAN = [
-      { day: "จันทร์", breakfast: "ข้าวขาว + ไข่ต้ม 2 ฟอง + แตงกวา/ผักต้ม", lunch: "ข้าวขาว + สะโพกไก่ลอกหนังย่างเกลือ + ผักลวก", dinner: "ปลานิลนึ่งขิง + ผักต้ม + ข้าวขาว (ปรับปริมาณตามเป้า)" },
-      { day: "อังคาร", breakfast: "ข้าวขาว + ไข่ตุ๋น 2 ฟอง", lunch: "ข้าวขาว + หมูสันคอตัดมันผัดพริกไทย (ผัดน้ำ/น้ำมันน้อย) + กะหล่ำปลี", dinner: "ปลานิลย่างเกลือ + ผักสด/ผักลวก" },
-      { day: "พุธ", breakfast: "ข้าวขาว + ไข่ต้ม 2 ฟอง + ผักลวก", lunch: "ข้าวขาว + สะโพกไก่ต้มซีอิ๊ว (ลอกหนัง) + ผักบุ้งผัดน้ำ", dinner: "ต้มยำปลานิลน้ำใส + ข้าวขาว" },
-      { day: "พฤหัสบดี", breakfast: "ข้าวขาว + ไข่คน (ใช้น้ำแทนน้ำมัน)", lunch: "ข้าวขาว + หมูสันคอตัดมันลวกจิ้มแจ่ว + ผักต้ม", dinner: "ปลานิลนึ่งมะนาว + กะหล่ำปลีต้ม" },
-      { day: "ศุกร์", breakfast: "ข้าวขาว + ไข่ตุ๋นใส่ไก่สับ", lunch: "ข้าวขาว + สะโพกไก่ผัดขิง (ลอกหนัง) + ผักตามฤดูกาล", dinner: "ปลานิลนึ่งซีอิ๊ว + ผักลวก" },
-      { day: "เสาร์", breakfast: "ข้าวขาว + ไข่ต้ม 2 ฟอง", lunch: "ข้าวขาว + หมูสันคอตัดมันอบพริกไทยดำ + ผักต้ม", dinner: "ต้มส้มปลานิล + ข้าวขาว" },
-      { day: "อาทิตย์", breakfast: "ข้าวขาว + ไข่ดาวน้ำ 2 ฟอง", lunch: "ข้าวขาว + สะโพกไก่ต้มน้ำปลา (ลอกหนัง) + ผักลวก", dinner: "ปลานิลย่างเกลือ + ผักต้ม/น้ำพริก (คุมเค็ม)" }
-    ];
-
-    const DEFAULT_WORKOUT_PLAN = [
-      { day: "จันทร์", focus: "บอดี้เวทช่วงล่าง (Lower Body)", detail: "ลุกนั่งจากเก้าอี้ (Chair Squats), ยืนเขย่งปลายเท้าเกาะพนักเก้าอี้, ท่าสะพานโค้ง (Glute Bridges)", duration: "ตามความพร้อม (เช่น 15–20 นาที)" },
-      { day: "อังคาร", focus: "คาร์ดิโอถนอมข้อต่อ (Low-Impact)", detail: "เดินเร็วต่อเนื่องบนพื้นราบ หรือเดินย่ำเท้าอยู่กับที่พร้อมแกว่งแขน", duration: "ตามความพร้อม (เช่น 20–30 นาที)" },
-      { day: "พุธ", focus: "บอดี้เวทช่วงบน & แกนกลาง", detail: "วิดพื้นกับกำแพง (Wall Push-ups), ดึงศอกไปด้านหลัง (Seated Rows), เกร็งหน้าท้องบนเก้าอี้", duration: "ตามความพร้อม (เช่น 15–20 นาที)" },
-      { day: "พฤหัสบดี", focus: "วันพักฟื้น / ยืดเหยียด", detail: "ยืดเหยียดกล้ามเนื้อเบาๆ เดินผ่อนคลาย ลดความตึงข้อต่อ", duration: "10–15 นาที" },
-      { day: "ศุกร์", focus: "บอดี้เวททั่วตัว (Full Body)", detail: "ผสมท่าลุกนั่งเก้าอี้ + วิดพื้นกำแพง + ยกเข่าสลับช้าๆ (Marching)", duration: "ตามความพร้อม (เช่น 20 นาที)" },
-      { day: "เสาร์", focus: "คาร์ดิโอ (รอง)", detail: "เดินในสวน ปั่นจักรยานอยู่กับที่ หรือทำกิจกรรมเคลื่อนไหวต่อเนื่อง", duration: "ตามความพร้อม (เช่น 20–30 นาที)" },
-      { day: "อาทิตย์", focus: "พักผ่อนเต็มที่ (Rest Day)", detail: "พักฟื้นร่างกาย เตรียมวัตถุดิบทำอาหารสำหรับสัปดาห์ถัดไป", duration: "พัก" }
-    ];
-
-    // Safe Storage Wrapper (works even in sandboxed previewers without localStorage access)
-    const memoryFallback = {};
-    const safeStorage = {
-      getItem(k) {
-        try {
-          return window.localStorage.getItem(k);
-        } catch (e) {
-          return Object.prototype.hasOwnProperty.call(memoryFallback, k) ? memoryFallback[k] : null;
-        }
+    // Safe localStorage wrapper
+    const memStore = {};
+    const storage = {
+      get(k) {
+        try { return window.localStorage.getItem(k); }
+        catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : null; }
       },
-      setItem(k, v) {
-        try {
-          window.localStorage.setItem(k, v);
-        } catch (e) {
-          memoryFallback[k] = v;
-        }
-      },
-      getAllByPrefix(prefix) {
-        const result = {};
-        try {
-          for (let i = 0; i < window.localStorage.length; i++) {
-            const k = window.localStorage.key(i);
-            if (k && k.startsWith(prefix)) {
-              result[k] = JSON.parse(window.localStorage.getItem(k));
-            }
-          }
-        } catch (e) {
-          Object.keys(memoryFallback).forEach(k => {
-            if (k.startsWith(prefix)) result[k] = JSON.parse(memoryFallback[k]);
-          });
-        }
-        return result;
+      set(k, v) {
+        try { window.localStorage.setItem(k, v); }
+        catch (e) { memStore[k] = v; }
       }
     };
-
-    const STORAGE_META = "hp_planner_meta_v2";
-    const STORAGE_PLANS = "hp_planner_weekly_v2";
 
     function getTodayISO() {
       const now = new Date();
@@ -1188,113 +756,48 @@
       return new Date(now.getTime() - offset).toISOString().split("T")[0];
     }
 
-    function getDayStorageKey(dateStr) {
-      return "hp_planner_day_" + dateStr;
-    }
-
-    function loadMeta() {
-      try {
-        return JSON.parse(safeStorage.getItem(STORAGE_META)) || {
-          goalKcal: "",
-          goalMinutes: "",
-          startWeight: "115",
-          yearlyNote: ""
-        };
-      } catch (e) {
-        return { goalKcal: "", goalMinutes: "", startWeight: "115", yearlyNote: "" };
-      }
-    }
-
-    function saveMeta() {
-      safeStorage.setItem(STORAGE_META, JSON.stringify(meta));
-      showSaved();
-    }
-
-    function loadPlans() {
-      try {
-        const raw = JSON.parse(safeStorage.getItem(STORAGE_PLANS));
-        if (raw && raw.meals && raw.workouts) return raw;
-      } catch (e) {}
-      return {
-        meals: JSON.parse(JSON.stringify(DEFAULT_MEAL_PLAN)),
-        workouts: JSON.parse(JSON.stringify(DEFAULT_WORKOUT_PLAN))
-      };
-    }
-
-    function savePlans() {
-      safeStorage.setItem(STORAGE_PLANS, JSON.stringify(plans));
-      showSaved();
+    function dayKey(dateStr) {
+      return "wl_simple_day_" + dateStr;
     }
 
     function loadDay(dateStr) {
       try {
-        const raw = JSON.parse(safeStorage.getItem(getDayStorageKey(dateStr)));
+        const raw = JSON.parse(storage.get(dayKey(dateStr)));
         if (raw) return raw;
       } catch (e) {}
       return {
-        meals: [],
+        foods: [],
         workouts: [],
-        habits: DEFAULT_HABITS.map(() => false),
+        habits: HABITS.map(() => false),
         water: 0,
-        weight: "",
-        sleep: "",
-        energy: "",
-        note: ""
+        weight: ""
       };
     }
 
     function saveDay(dateStr, data) {
-      safeStorage.setItem(getDayStorageKey(dateStr), JSON.stringify(data));
-      showSaved();
+      storage.set(dayKey(dateStr), JSON.stringify(data));
+      const el = document.getElementById("saveIndicator");
+      el.textContent = "บันทึกแล้ว ✓";
+      setTimeout(() => { el.textContent = "บันทึกอัตโนมัติบนเครื่องนี้แล้ว"; }, 1200);
     }
 
-    let saveTimer;
-    function showSaved() {
-      const el = document.getElementById("saveStatus");
-      if (!el) return;
-      el.textContent = "Saved ✓";
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => { el.textContent = "Auto-saved"; }, 1400);
-    }
+    function getWeeklyWorkoutMinutes(anchorDateStr) {
+      const anchor = new Date(anchorDateStr + "T00:00:00");
+      const dayOfWeek = anchor.getDay(); // 0=Sun
+      const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(anchor);
+      monday.setDate(anchor.getDate() + mondayOffset);
 
-    // State
-    let currentDate = getTodayISO();
-    let currentYear = Number(currentDate.split("-")[0]);
-    let meta = loadMeta();
-    let plans = loadPlans();
-    let dayData = loadDay(currentDate);
-
-    // Tab Navigation
-    function activateView(viewName) {
-      document.querySelectorAll(".nav-tab").forEach(b => {
-        b.classList.toggle("active", b.dataset.view === viewName);
-      });
-      document.querySelectorAll(".view-section").forEach(s => {
-        s.classList.toggle("active", s.id === "view-" + viewName);
-      });
-      if (viewName === "yearly") renderYearly();
-      if (viewName === "planner") renderWeeklyPlanner();
-      if (viewName === "daily") renderDaily();
-    }
-
-    document.querySelectorAll(".nav-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activateView(btn.dataset.view);
-      });
-    });
-
-    function switchToDaily(dateStr) {
-      currentDate = dateStr;
-      dayData = loadDay(currentDate);
-      activateView("daily");
-    }
-
-    function shiftDate(days) {
-      const d = new Date(currentDate + "T00:00:00");
-      d.setDate(d.getDate() + days);
-      const offset = d.getTimezoneOffset() * 60000;
-      const nextStr = new Date(d.getTime() - offset).toISOString().split("T")[0];
-      switchToDaily(nextStr);
+      let sum = 0;
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        const offset = d.getTimezoneOffset() * 60000;
+        const iso = new Date(d.getTime() - offset).toISOString().split("T")[0];
+        const dData = loadDay(iso);
+        sum += dData.workouts.reduce((acc, w) => acc + (Number(w.minutes) || 0), 0);
+      }
+      return sum;
     }
 
     function escapeHtml(str) {
@@ -1305,375 +808,260 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Render Daily View
-    function renderDaily() {
-      document.getElementById("journalDate").value = currentDate;
-      const dObj = new Date(currentDate + "T00:00:00");
-      document.getElementById("dayNameBadge").textContent = "วัน" + THAI_DAYS[dObj.getDay()];
+    let currentDate = getTodayISO();
+    let selectedMeal = "มื้อเช้า";
+    let dayData = loadDay(currentDate);
 
-      document.getElementById("goalKcal").value = meta.goalKcal;
-      document.getElementById("goalMinutes").value = meta.goalMinutes;
-      document.getElementById("goalWeightStart").value = meta.startWeight;
-      document.getElementById("dayWeight").value = dayData.weight || "";
+    function renderQuickFoods() {
+      const wrap = document.getElementById("quickFoods");
+      wrap.innerHTML = "";
+      FRIDGE_ITEMS.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quick-btn";
+        btn.innerHTML = `<strong>+ ${escapeHtml(item.name)}</strong><span>~${item.kcal} kcal • โปรตีน ${item.protein}g</span>`;
+        btn.addEventListener("click", () => {
+          dayData.foods.push({
+            meal: selectedMeal,
+            name: item.name,
+            kcal: item.kcal,
+            protein: item.protein
+          });
+          saveDay(currentDate, dayData);
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+    }
 
-      const totalKcal = dayData.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
-      const totalProtein = dayData.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0);
-      const totalMin = dayData.workouts.reduce((s, w) => s + (Number(w.minutes) || 0), 0);
+    function renderAll() {
+      document.getElementById("datePicker").value = currentDate;
 
-      document.getElementById("kpiKcal").textContent = totalKcal.toLocaleString() + " kcal";
-      document.getElementById("kpiKcalTarget").textContent = meta.goalKcal ? `เป้าหมาย: ${meta.goalKcal} kcal` : "เป้าหมาย: ระบุตามคำแนะนำแพทย์";
-      document.getElementById("kpiProtein").textContent = totalProtein.toLocaleString() + " g";
-      document.getElementById("kpiMinutes").textContent = totalMin.toLocaleString() + " นาที";
-      document.getElementById("kpiMinTarget").textContent = meta.goalMinutes ? `เป้าหมาย: ${meta.goalMinutes} นาที` : "เป้าหมาย: ระบุตามความเหมาะสม";
-      document.getElementById("kpiWater").textContent = dayData.water + " แก้ว";
-      document.getElementById("waterInline").textContent = dayData.water;
+      // Summary numbers
+      const totalKcal = dayData.foods.reduce((s, f) => s + (Number(f.kcal) || 0), 0);
+      const totalProtein = dayData.foods.reduce((s, f) => s + (Number(f.protein) || 0), 0);
+      const todayMin = dayData.workouts.reduce((s, w) => s + (Number(w.minutes) || 0), 0);
+      const weekMin = getWeeklyWorkoutMinutes(currentDate);
 
-      // Meals
-      const mealList = document.getElementById("mealList");
-      mealList.innerHTML = "";
-      if (!dayData.meals.length) {
-        mealList.innerHTML = '<li class="empty-msg">ยังไม่มีรายการอาหารของวันนี้</li>';
+      document.getElementById("totalKcal").textContent = totalKcal.toLocaleString();
+      document.getElementById("totalProtein").textContent = totalProtein.toLocaleString() + " g";
+      document.getElementById("todayMinutes").textContent = todayMin + " นาที";
+      document.getElementById("weekMinutes").textContent = weekMin + " นาที";
+
+      // Progress bar & status badge
+      const fill = document.getElementById("progressFill");
+      const badge = document.getElementById("remainingBadge");
+      const pct = Math.min(100, Math.round((totalKcal / TARGET_MAX) * 100));
+      fill.style.width = pct + "%";
+
+      if (totalKcal === 0) {
+        fill.style.backgroundColor = "var(--pool)";
+        badge.className = "pill pill-pool";
+        badge.textContent = `เหลืออีก ${TARGET_MIN.toLocaleString()} – ${TARGET_MAX.toLocaleString()} kcal`;
+      } else if (totalKcal < TARGET_MIN) {
+        fill.style.backgroundColor = "var(--pool)";
+        badge.className = "pill pill-pool";
+        badge.textContent = `เหลืออีก ${(TARGET_MIN - totalKcal).toLocaleString()} – ${(TARGET_MAX - totalKcal).toLocaleString()} kcal`;
+      } else if (totalKcal <= TARGET_MAX) {
+        fill.style.backgroundColor = "var(--lemon-dark)";
+        badge.className = "pill pill-lemon";
+        badge.textContent = "อยู่ในกรอบ 1,800 – 1,900 kcal พอดี";
       } else {
-        dayData.meals.forEach((m, idx) => {
+        fill.style.backgroundColor = "var(--tomato)";
+        badge.className = "pill pill-tomato";
+        badge.textContent = `เกินกรอบไป ${(totalKcal - TARGET_MAX).toLocaleString()} kcal`;
+      }
+
+      // Food log
+      const foodList = document.getElementById("foodLogList");
+      foodList.innerHTML = "";
+      if (!dayData.foods.length) {
+        foodList.innerHTML = '<li class="empty-box">ยังไม่ได้บันทึกรายการอาหารวันนี้ กดปุ่มวัตถุดิบด้านบนเพื่อเพิ่มได้เลย</li>';
+      } else {
+        dayData.foods.forEach((f, idx) => {
           const li = document.createElement("li");
           li.className = "log-item";
-          const details = [];
-          if (m.kcal) details.push(`${m.kcal} kcal`);
-          if (m.protein) details.push(`โปรตีน ${m.protein} g`);
           li.innerHTML = `
             <div>
-              <div class="log-title">[${escapeHtml(m.type)}] ${escapeHtml(m.name)}</div>
-              <div class="log-meta">${details.length ? details.join(" • ") : "บันทึกเมนู"}</div>
+              <div class="log-item-title">[${escapeHtml(f.meal)}] ${escapeHtml(f.name)}</div>
+              <div class="log-item-meta">${f.kcal} kcal • โปรตีน ${f.protein} g</div>
             </div>
-            <button type="button" class="btn btn-del">ลบ</button>
+            <button type="button" class="btn-del">ลบ</button>
           `;
           li.querySelector("button").addEventListener("click", () => {
-            dayData.meals.splice(idx, 1);
+            dayData.foods.splice(idx, 1);
             saveDay(currentDate, dayData);
-            renderDaily();
+            renderAll();
           });
-          mealList.appendChild(li);
+          foodList.appendChild(li);
         });
       }
 
-      // Workouts
-      const workoutList = document.getElementById("workoutList");
+      // Workout log
+      const workoutList = document.getElementById("workoutLogList");
       workoutList.innerHTML = "";
       if (!dayData.workouts.length) {
-        workoutList.innerHTML = '<li class="empty-msg">ยังไม่มีรายการออกกำลังกายของวันนี้</li>';
+        workoutList.innerHTML = '<li class="empty-box">ยังไม่ได้บันทึกการออกกำลังกายวันนี้</li>';
       } else {
         dayData.workouts.forEach((w, idx) => {
           const li = document.createElement("li");
           li.className = "log-item";
           li.innerHTML = `
             <div>
-              <div class="log-title">${escapeHtml(w.type)} ${w.minutes ? "• " + w.minutes + " นาที" : ""}</div>
-              <div class="log-meta">${escapeHtml(w.detail || "-")}</div>
+              <div class="log-item-title">${escapeHtml(w.type)} • ${w.minutes} นาที</div>
+              <div class="log-item-meta">${escapeHtml(w.detail || "-")}</div>
             </div>
-            <button type="button" class="btn btn-del">ลบ</button>
+            <button type="button" class="btn-del">ลบ</button>
           `;
           li.querySelector("button").addEventListener("click", () => {
             dayData.workouts.splice(idx, 1);
             saveDay(currentDate, dayData);
-            renderDaily();
+            renderAll();
           });
           workoutList.appendChild(li);
         });
       }
 
       // Habits
-      const habitWrap = document.getElementById("habitChecklist");
+      const habitWrap = document.getElementById("habitList");
       habitWrap.innerHTML = "";
-      DEFAULT_HABITS.forEach((h, idx) => {
-        const checked = Boolean(dayData.habits[idx]);
-        const row = document.createElement("label");
-        row.className = "habit-row" + (checked ? " checked" : "");
-        row.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} /><span>${escapeHtml(h)}</span>`;
-        row.querySelector("input").addEventListener("change", e => {
+      HABITS.forEach((text, idx) => {
+        const done = Boolean(dayData.habits[idx]);
+        const label = document.createElement("label");
+        label.className = "habit-item" + (done ? " done" : "");
+        label.innerHTML = `<input type="checkbox" ${done ? "checked" : ""} /><span>${escapeHtml(text)}</span>`;
+        label.querySelector("input").addEventListener("change", e => {
           dayData.habits[idx] = e.target.checked;
           saveDay(currentDate, dayData);
-          renderDaily();
+          renderAll();
         });
-        habitWrap.appendChild(row);
+        habitWrap.appendChild(label);
       });
 
-      // Journal fields
-      document.getElementById("sleepHours").value = dayData.sleep || "";
-      document.getElementById("energyLevel").value = dayData.energy || "";
-      document.getElementById("journalNote").value = dayData.note || "";
-    }
-
-    // Render Weekly Planner View
-    function renderWeeklyPlanner() {
-      const mealBody = document.getElementById("weeklyMealBody");
-      mealBody.innerHTML = "";
-      plans.meals.forEach((row, idx) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="day-cell">${escapeHtml(row.day)}</td>
-          <td><textarea class="cell-input" data-field="breakfast">${escapeHtml(row.breakfast)}</textarea></td>
-          <td><textarea class="cell-input" data-field="lunch">${escapeHtml(row.lunch)}</textarea></td>
-          <td><textarea class="cell-input" data-field="dinner">${escapeHtml(row.dinner)}</textarea></td>
-        `;
-        tr.querySelectorAll("textarea").forEach(ta => {
-          ta.addEventListener("input", () => {
-            plans.meals[idx][ta.dataset.field] = ta.value;
-            savePlans();
-          });
-        });
-        mealBody.appendChild(tr);
-      });
-
-      const workoutBody = document.getElementById("weeklyWorkoutBody");
-      workoutBody.innerHTML = "";
-      plans.workouts.forEach((row, idx) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="day-cell">${escapeHtml(row.day)}</td>
-          <td><textarea class="cell-input" data-field="focus">${escapeHtml(row.focus)}</textarea></td>
-          <td><textarea class="cell-input" data-field="detail">${escapeHtml(row.detail)}</textarea></td>
-          <td><textarea class="cell-input" data-field="duration">${escapeHtml(row.duration)}</textarea></td>
-        `;
-        tr.querySelectorAll("textarea").forEach(ta => {
-          ta.addEventListener("input", () => {
-            plans.workouts[idx][ta.dataset.field] = ta.value;
-            savePlans();
-          });
-        });
-        workoutBody.appendChild(tr);
-      });
-    }
-
-    // Render Yearly View
-    function renderYearly() {
-      document.getElementById("yearDisplay").textContent = currentYear;
-      document.getElementById("yearLabel").textContent = currentYear;
-      document.getElementById("yearlyNote").value = meta.yearlyNote || "";
-
-      const todayStr = getTodayISO();
-      const grid = document.getElementById("monthsGrid");
-      grid.innerHTML = "";
-
-      let loggedCount = 0;
-      let workoutCount = 0;
-      let latestWeight = null;
-
-      for (let m = 0; m < 12; m++) {
-        const card = document.createElement("div");
-        card.className = "month-card";
-
-        const firstDay = new Date(currentYear, m, 1).getDay();
-        const daysInMonth = new Date(currentYear, m + 1, 0).getDate();
-        let monthActive = 0;
-
-        let daysHtml = "";
-        for (let e = 0; e < firstDay; e++) {
-          daysHtml += `<div class="cal-day empty"></div>`;
-        }
-
-        for (let d = 1; d <= daysInMonth; d++) {
-          const iso = `${currentYear}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-          const saved = loadDay(iso);
-          const hasWorkout = saved.workouts && saved.workouts.length > 0;
-          const hasAny = hasWorkout || (saved.meals && saved.meals.length > 0) || (saved.habits && saved.habits.some(Boolean)) || saved.water > 0 || saved.note;
-
-          if (saved.weight) latestWeight = saved.weight;
-          if (hasAny) { loggedCount++; monthActive++; }
-          if (hasWorkout) workoutCount++;
-
-          let cls = "cal-day";
-          if (hasWorkout) cls += " has-workout";
-          else if (hasAny) cls += " has-log";
-          if (iso === todayStr) cls += " is-today";
-
-          daysHtml += `<div class="${cls}" data-date="${iso}" title="${iso}">${d}</div>`;
-        }
-
-        card.innerHTML = `
-          <div class="month-title">
-            <span>${THAI_MONTHS[m]}</span>
-            <span class="count">${monthActive}/${daysInMonth} วัน</span>
-          </div>
-          <div class="cal-weekdays">
-            <span>อา</span><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span>
-          </div>
-          <div class="cal-days">${daysHtml}</div>
-        `;
-
-        card.querySelectorAll(".cal-day[data-date]").forEach(cell => {
-          cell.addEventListener("click", () => switchToDaily(cell.dataset.date));
-        });
-
-        grid.appendChild(card);
+      // Water & Weight
+      document.getElementById("waterCount").textContent = dayData.water + " แก้ว";
+      document.getElementById("weightInput").value = dayData.weight || "";
+      const wBadge = document.getElementById("weightDiffBadge");
+      if (dayData.weight) {
+        const diff = (Number(dayData.weight) - START_WEIGHT).toFixed(1);
+        const sign = diff > 0 ? "+" : "";
+        wBadge.textContent = `เริ่มต้น ${START_WEIGHT} kg (${sign}${diff} kg)`;
+      } else {
+        wBadge.textContent = `เริ่มต้น: ${START_WEIGHT} kg`;
       }
-
-      document.getElementById("yearLoggedDays").textContent = loggedCount + " วัน";
-      document.getElementById("yearWorkoutDays").textContent = workoutCount + " วัน";
-      document.getElementById("yearLatestWeight").textContent = latestWeight ? latestWeight + " kg" : "- kg";
-      document.getElementById("yearStartWeightSub").textContent = `เริ่มต้น: ${meta.startWeight || "-"} kg`;
     }
 
-    // Event Bindings
-    document.getElementById("journalDate").addEventListener("change", e => {
-      if (e.target.value) switchToDaily(e.target.value);
+    function changeDate(dateStr) {
+      currentDate = dateStr;
+      dayData = loadDay(currentDate);
+      renderAll();
+    }
+
+    function shiftDate(days) {
+      const d = new Date(currentDate + "T00:00:00");
+      d.setDate(d.getDate() + days);
+      const offset = d.getTimezoneOffset() * 60000;
+      changeDate(new Date(d.getTime() - offset).toISOString().split("T")[0]);
+    }
+
+    // Event Listeners
+    document.getElementById("datePicker").addEventListener("change", e => {
+      if (e.target.value) changeDate(e.target.value);
     });
     document.getElementById("prevDayBtn").addEventListener("click", () => shiftDate(-1));
     document.getElementById("nextDayBtn").addEventListener("click", () => shiftDate(1));
-    document.getElementById("todayBtn").addEventListener("click", () => switchToDaily(getTodayISO()));
+    document.getElementById("todayBtn").addEventListener("click", () => changeDate(getTodayISO()));
 
-    document.getElementById("importFromPlanBtn").addEventListener("click", () => {
-      const dObj = new Date(currentDate + "T00:00:00");
-      const dayThai = THAI_DAYS[dObj.getDay()];
-      const mealRow = plans.meals.find(r => r.day === dayThai);
-      const workoutRow = plans.workouts.find(r => r.day === dayThai);
-
-      if (mealRow) {
-        if (mealRow.breakfast) dayData.meals.push({ type: "เช้า", name: mealRow.breakfast, kcal: "", protein: "" });
-        if (mealRow.lunch) dayData.meals.push({ type: "กลางวัน", name: mealRow.lunch, kcal: "", protein: "" });
-        if (mealRow.dinner) dayData.meals.push({ type: "เย็น", name: mealRow.dinner, kcal: "", protein: "" });
-      }
-      if (workoutRow && workoutRow.duration !== "พัก") {
-        dayData.workouts.push({
-          type: workoutRow.focus,
-          detail: workoutRow.detail,
-          minutes: ""
-        });
-      }
-      saveDay(currentDate, dayData);
-      renderDaily();
-    });
-
-    ["goalKcal", "goalMinutes", "goalWeightStart"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        meta.goalKcal = document.getElementById("goalKcal").value;
-        meta.goalMinutes = document.getElementById("goalMinutes").value;
-        meta.startWeight = document.getElementById("goalWeightStart").value;
-        saveMeta();
-        renderDaily();
+    document.querySelectorAll(".meal-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".meal-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        selectedMeal = tab.dataset.meal;
       });
     });
 
-    document.getElementById("dayWeight").addEventListener("input", e => {
-      dayData.weight = e.target.value;
-      saveDay(currentDate, dayData);
-    });
-
-    document.getElementById("addMealBtn").addEventListener("click", () => {
-      const name = document.getElementById("mealName").value.trim();
+    document.getElementById("addCustomFoodBtn").addEventListener("click", () => {
+      const name = document.getElementById("customFoodName").value.trim();
+      const kcal = Number(document.getElementById("customFoodKcal").value) || 0;
+      const protein = Number(document.getElementById("customFoodProtein").value) || 0;
       if (!name) return alert("กรุณากรอกชื่อเมนูครับ");
-      dayData.meals.push({
-        type: document.getElementById("mealType").value,
-        name,
-        kcal: document.getElementById("mealKcal").value,
-        protein: document.getElementById("mealProtein").value
-      });
-      document.getElementById("mealName").value = "";
-      document.getElementById("mealKcal").value = "";
-      document.getElementById("mealProtein").value = "";
+      dayData.foods.push({ meal: selectedMeal, name, kcal, protein });
+      document.getElementById("customFoodName").value = "";
+      document.getElementById("customFoodKcal").value = "";
+      document.getElementById("customFoodProtein").value = "";
       saveDay(currentDate, dayData);
-      renderDaily();
+      renderAll();
+    });
+
+    document.querySelectorAll(".preset-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        dayData.workouts.push({
+          type: chip.dataset.type,
+          detail: chip.dataset.detail,
+          minutes: Number(chip.dataset.min)
+        });
+        saveDay(currentDate, dayData);
+        renderAll();
+      });
     });
 
     document.getElementById("addWorkoutBtn").addEventListener("click", () => {
+      const type = document.getElementById("workoutType").value;
       const detail = document.getElementById("workoutDetail").value.trim();
-      const minutes = document.getElementById("workoutMinutes").value;
-      if (!detail && !minutes) return alert("กรุณากรอกท่าฝึกหรือจำนวนนาทีครับ");
-      dayData.workouts.push({
-        type: document.getElementById("workoutType").value,
-        detail,
-        minutes
-      });
+      const minutes = Number(document.getElementById("workoutMinutes").value) || 0;
+      if (!minutes) return alert("กรุณากรอกจำนวนนาทีครับ");
+      dayData.workouts.push({ type, detail: detail || type, minutes });
       document.getElementById("workoutDetail").value = "";
       document.getElementById("workoutMinutes").value = "";
       saveDay(currentDate, dayData);
-      renderDaily();
+      renderAll();
     });
 
     document.getElementById("waterPlus").addEventListener("click", () => {
       dayData.water += 1;
       saveDay(currentDate, dayData);
-      renderDaily();
+      renderAll();
     });
 
     document.getElementById("waterMinus").addEventListener("click", () => {
       if (dayData.water > 0) dayData.water -= 1;
       saveDay(currentDate, dayData);
-      renderDaily();
+      renderAll();
     });
 
-    ["sleepHours", "energyLevel", "journalNote"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        dayData.sleep = document.getElementById("sleepHours").value;
-        dayData.energy = document.getElementById("energyLevel").value;
-        dayData.note = document.getElementById("journalNote").value;
-        saveDay(currentDate, dayData);
-      });
-    });
-
-    document.getElementById("yearlyNote").addEventListener("input", e => {
-      meta.yearlyNote = e.target.value;
-      saveMeta();
-    });
-
-    document.getElementById("prevYearBtn").addEventListener("click", () => { currentYear--; renderYearly(); });
-    document.getElementById("nextYearBtn").addEventListener("click", () => { currentYear++; renderYearly(); });
-
-    document.getElementById("resetMealPlanBtn").addEventListener("click", () => {
-      if (!confirm("รีเซ็ตตารางอาหารกลับเป็นค่าเริ่มต้น?")) return;
-      plans.meals = JSON.parse(JSON.stringify(DEFAULT_MEAL_PLAN));
-      savePlans();
-      renderWeeklyPlanner();
-    });
-
-    document.getElementById("resetWorkoutPlanBtn").addEventListener("click", () => {
-      if (!confirm("รีเซ็ตตารางออกกำลังกายกลับเป็นค่าเริ่มต้น?")) return;
-      plans.workouts = JSON.parse(JSON.stringify(DEFAULT_WORKOUT_PLAN));
-      savePlans();
-      renderWeeklyPlanner();
+    document.getElementById("weightInput").addEventListener("input", e => {
+      dayData.weight = e.target.value;
+      saveDay(currentDate, dayData);
+      renderAll();
     });
 
     document.getElementById("clearDayBtn").addEventListener("click", () => {
-      if (!confirm("ต้องการล้างข้อมูลเฉพาะวันที่ " + currentDate + " ใช่หรือไม่?")) return;
-      dayData = {
-        meals: [], workouts: [], habits: DEFAULT_HABITS.map(() => false),
-        water: 0, weight: "", sleep: "", energy: "", note: ""
-      };
+      if (!confirm("ต้องการล้างข้อมูลของวันที่ " + currentDate + " ใช่หรือไม่?")) return;
+      dayData = { foods: [], workouts: [], habits: HABITS.map(() => false), water: 0, weight: "" };
       saveDay(currentDate, dayData);
-      renderDaily();
+      renderAll();
     });
 
-    document.getElementById("exportTxtBtn").addEventListener("click", () => {
-      const totalKcal = dayData.meals.reduce((s, m) => s + (Number(m.kcal) || 0), 0);
-      const totalProtein = dayData.meals.reduce((s, m) => s + (Number(m.protein) || 0), 0);
-      const totalMin = dayData.workouts.reduce((s, w) => s + (Number(w.minutes) || 0), 0);
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const totalKcal = dayData.foods.reduce((s, f) => s + (Number(f.kcal) || 0), 0);
+      const totalProtein = dayData.foods.reduce((s, f) => s + (Number(f.protein) || 0), 0);
+      const todayMin = dayData.workouts.reduce((s, w) => s + (Number(w.minutes) || 0), 0);
 
-      let txt = `=== HEALTH & ROUTINE PLANNER (${currentDate}) ===\n`;
-      txt += `สรุป: ${totalKcal} kcal | โปรตีน ${totalProtein} g | ออกกำลังกาย ${totalMin} นาที | น้ำ ${dayData.water} แก้ว | น้ำหนัก ${dayData.weight || "-"} kg\n\n`;
-      txt += "[อาหาร]\n" + (dayData.meals.length ? dayData.meals.map(m => `- (${m.type}) ${m.name} [${m.kcal || "-"} kcal, ${m.protein || "-"} g]`).join("\n") : "- ไม่มีข้อมูล") + "\n\n";
-      txt += "[ออกกำลังกาย]\n" + (dayData.workouts.length ? dayData.workouts.map(w => `- ${w.type}: ${w.detail} (${w.minutes || "-"} นาที)`).join("\n") : "- ไม่มีข้อมูล") + "\n\n";
-      txt += "[เช็กลิสต์]\n" + DEFAULT_HABITS.map((h, i) => `${dayData.habits[i] ? "[x]" : "[ ]"} ${h}`).join("\n") + "\n\n";
-      txt += `[บันทึก]\nนอน: ${dayData.sleep || "-"} ชม. | สถานะ: ${dayData.energy || "-"}\nโน้ต: ${dayData.note || "-"}\n`;
+      let txt = `บันทึกสุขภาพวันที่ ${currentDate}\n`;
+      txt += `พลังงาน: ${totalKcal} / 1,800-1,900 kcal | โปรตีน: ${totalProtein} g | ออกกำลังกาย: ${todayMin} นาที | น้ำ: ${dayData.water} แก้ว | น้ำหนัก: ${dayData.weight || "-"} kg\n\n`;
+      txt += `[อาหาร]\n` + (dayData.foods.length ? dayData.foods.map(f => `- (${f.meal}) ${f.name}: ${f.kcal} kcal, โปรตีน ${f.protein}g`).join("\n") : "- ไม่มีข้อมูล") + "\n\n";
+      txt += `[ออกกำลังกาย]\n` + (dayData.workouts.length ? dayData.workouts.map(w => `- ${w.type}: ${w.detail} (${w.minutes} นาที)`).join("\n") : "- ไม่มีข้อมูล") + "\n\n";
+      txt += `[เช็กลิสต์]\n` + HABITS.map((h, i) => `${dayData.habits[i] ? "[x]" : "[ ]"} ${h}`).join("\n") + "\n";
 
       const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = `planner-${currentDate}.txt`;
+      a.download = `log-${currentDate}.txt`;
       a.click();
     });
 
-    document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const dump = safeStorage.getAllByPrefix("hp_planner_");
-      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `health-planner-backup-${getTodayISO()}.json`;
-      a.click();
-    });
-
-    // Init
-    renderDaily();
-    renderWeeklyPlanner();
-    renderYearly();
+    renderQuickFoods();
+    renderAll();
   </script>
 </body>
 </html>
